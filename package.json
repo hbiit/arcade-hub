@@ -3,12 +3,16 @@
   "version": "2.0.0",
   "private": true,
   "description": "Full-stack extensible multiplayer game architecture for start.ng",
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2"
+  },
   "scripts": {
-    "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev",
+    "dev:server": "node init && npm --prefix server run dev",
+    "dev:client": "node init && npm --prefix client run dev",
     "postinstall": "npm --prefix shared install && npm --prefix server install && npm --prefix client install",
-    "build": "npm --prefix shared run build --if-present && npm --prefix server run build && npm --prefix client run build",
-    "start": "node server/dist/server/src/index.js",
+    "build": "node init && npm --prefix shared run build --if-present && npm --prefix server run build && npm --prefix client run build",
+    "start": "node init && node server/dist/server/src/index.js",
     "test": "npm --prefix server test"
   },
   "engines": {
